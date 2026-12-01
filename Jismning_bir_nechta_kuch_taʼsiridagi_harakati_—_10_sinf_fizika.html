@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jismning bir nechta kuch taʼsiridagi harakati — 10-sinf fizika</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#1b2433;--mut:#5b6678;--a:#1e6fe0;--b:#f08a00;--c:#12a150;--r:#e5383b;--line:#d8e0ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2230;--tx:#e8eef8;--mut:#9aa7bd;--a:#5aa2ff;--b:#ffb23f;--c:#3ddc84;--r:#ff6b6e;--line:#2c374a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2230;--tx:#e8eef8;--mut:#9aa7bd;--a:#5aa2ff;--b:#ffb23f;--c:#3ddc84;--r:#ff6b6e;--line:#2c374a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1e6fe0,#7b3fe4 60%,#e5383b);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+h2{margin:0 0 10px;font-size:20px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a);color:#fff;font-size:15px;margin-right:8px}
+.f{background:var(--bg);border-left:5px solid var(--b);padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600;overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.tab,.opt{border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px}
+.tab.on{background:var(--a);border-color:var(--a);color:#fff}
+svg{width:100%;height:auto;background:var(--bg);border-radius:12px;display:block}
+svg text{fill:var(--tx);font:600 13px system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}.row label{min-width:120px;font-weight:600}.row input{flex:1}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;text-align:center}
+.res div{background:var(--bg);border-radius:10px;padding:8px;font-size:14px}.res b{display:block;font-size:19px}
+.box{animation:mv 3s ease-in-out infinite alternate}
+@keyframes mv{0%,15%{transform:translate(0,0)}85%,100%{transform:translate(var(--dx),var(--dy))}}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 0}
+.q{margin:14px 0;padding-top:12px;border-top:1px dashed var(--line)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--c);border-color:var(--c);color:#fff}.opt.no{background:var(--r);border-color:var(--r);color:#fff}
+.q input[type=number]{font:inherit;padding:8px;border:2px solid var(--line);border-radius:10px;width:110px;background:var(--card);color:var(--tx)}
+.chk{background:var(--a);color:#fff;border:0;border-radius:10px;padding:9px 14px;margin-left:6px}
+.fb{margin-top:6px;font-weight:600}.fb.ok{color:var(--c)}.fb.no{color:var(--r)}
+.tg{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-bottom:4px}.bank,.tgs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chip{border:2px solid var(--b);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px}.chip.sel{background:var(--b);color:#fff}.zone{flex:1;min-width:140px;min-height:62px;border:2px dashed var(--a);border-radius:10px;padding:6px}.zone small{display:block;color:var(--mut)}.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row2 span{min-width:90px;font-weight:600}select,.q input[type=text],textarea{font:inherit;padding:6px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx)}textarea{width:100%;min-height:90px}.ord{display:flex;align-items:center;gap:6px;margin:5px 0}.ord span{flex:1;background:var(--bg);padding:6px 10px;border-radius:8px}.ord button{border:0;background:var(--a);color:#fff;border-radius:8px;padding:4px 10px}label.opt{display:block;cursor:pointer}
+#score{font-size:20px;text-align:center;font-weight:700;margin-top:10px}
+.hint{background:#fff6e0;color:#5a3d00;border-radius:10px;padding:10px;margin-top:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hint{background:#3a2e12;color:#ffe2a0}}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:44px">🧱⚖️📐</div>
+<h1 data-i="t">Jismning bir nechta kuch taʼsiridagi harakati</h1>
+<p data-i="s">Fizika · 10-sinf · Mexanika</p>
+<div style="margin-top:10px"><button class="tab" onclick="setL('uz')">UZ</button> <button class="tab" onclick="setL('ru')">RU</button> <button class="tab" onclick="setL('en')">EN</button></div>
+</header>
+<main>
+<section><h2><span class="n">1</span><span data-i="e">Kirish testi</span></h2><div id="ent"></div></section>
+
+<section>
+<h2><span class="n">2</span><span data-i="a">Nyuton ikkinchi qonuni</span></h2>
+<p>Jismga bir vaqtda bir nechta kuch taʼsir qilsa, uning tezlanishi <b>natijaviy kuchga</b> bogʻliq:</p>
+<div class="f" style="border-color:var(--r)">ΣF⃗ = m·a⃗   ⇒   a = ΣF / m</div>
+<p>Odatdagi kuchlar: <span style="color:var(--a)">tortish kuchi F</span>, <span style="color:var(--r)">ogʻirlik kuchi mg</span>, <span style="color:var(--c)">tayanch reaksiya kuchi N</span>, <span style="color:var(--b)">ishqalanish kuchi</span>, ipdagi <b>taranglik T</b>.</p>
+<div class="hint">💡 ΣF = 0 boʻlsa, jism tinch turadi yoki tekis toʻgʻri chiziqli harakatlanadi (Nyuton I qonuni).</div>
+</section>
+
+<section>
+<h2><span class="n">3</span><span data-i="an">Animatsiya: uch holat</span></h2>
+<div class="tabs" id="tabs"></div>
+<svg id="scene" viewBox="0 0 360 230" role="img" aria-label="Bir nechta kuch taʼsiridagi harakat"></svg>
+<p class="cap" id="scap"></p>
+</section>
+
+<section>
+<h2><span class="n">4</span><span data-i="fo">Formulalar va algoritm</span></h2>
+<div class="f" style="border-color:var(--r)">① Nyuton II: a = ΣF / m</div>
+<div class="f" style="border-color:var(--b)">② Ishqalanish: Fish = μ·N</div>
+<div class="f" style="border-color:var(--a)">③ Gorizontal sirt: a = (F − μmg) / m</div>
+<div class="f" style="border-color:var(--c)">④ Qiya tekislik: N = mg·cos α,  a = g(sin α − μ cos α)</div>
+<div class="f" style="border-color:var(--r)">⑤ Bogʻlangan jismlar: a = F / (m₁ + m₂),  T = m₂·a</div>
+<p class="cap"><b>Yechish tartibi:</b> kuchlarni chizish → koordinata oʻqlarini tanlash → oʻqlarga proyeksiyada ΣF = ma yozish → a ni topish.</p>
+</section>
+
+<section>
+<h2><span class="n">5</span><span data-i="pg">Oʻzing sinab koʻr 🎛️</span></h2>
+<p>Gorizontal sirtdagi jismni tort. Tortish kuchi ishqalanishdan katta boʻlsagina jism tezlanadi (g = 10 m/s²).</p>
+<svg id="pg" viewBox="0 0 360 230" role="img" aria-label="Tortilayotgan jism"></svg>
+<div class="row"><label style="color:var(--a)">m = <span id="v1">4</span> kg</label><input type="range" id="s1" min="1" max="10" value="4"></div>
+<div class="row"><label style="color:var(--b)">F = <span id="v2">20</span> N</label><input type="range" id="s2" min="0" max="50" value="20"></div>
+<div class="row"><label>μ = <span id="v3">0,25</span></label><input type="range" id="s3" min="0" max="80" step="5" value="25"></div>
+<div class="res"><div>Ishqalanish<b id="rF" style="color:var(--r)"></b></div><div>Tezlanish a<b id="rS"></b></div><div>Holat<b id="rA" style="font-size:14px"></b></div></div>
+<div class="hint">💡 Tinch jism uchun ishqalanish kuchi F ga teng, lekin μmg dan oshmaydi.</div>
+</section>
+
+<section>
+<h2><span class="n">6</span><span data-i="ms">Masala namunasi</span></h2>
+<p>Massasi <b>4 kg</b> jism gorizontal sirtda <b>20 N</b> kuch bilan tortilmoqda, μ = <b>0,25</b> (g = 10 m/s²). Tezlanishini va 4 s dan keyingi tezligini toping.</p>
+<div class="f" style="border-color:var(--b)">Fish = μmg = 0,25·4·10 = <b>10 N</b></div>
+<div class="f" style="border-color:var(--r)">a = (F − Fish) / m = (20 − 10) / 4 = <b>2,5 m/s²</b></div>
+<div class="f" style="border-color:var(--c)">v = a·t = 2,5 · 4 = <b>10 m/s</b></div>
+</section>
+
+<section><h2><span class="n">7</span><span data-i="me">Innovatsion metodlar</span></h2><div id="meth"></div></section>
+<section><h2><span class="n">8</span><span data-i="vi">Video darslik</span></h2><iframe src="https://www.youtube.com/embed/JIQt7vVx0hs" title="Video" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><p><a class="chk" style="display:inline-block;text-decoration:none;margin:8px 0 0" href="https://youtu.be/JIQt7vVx0hs" target="_blank" rel="noopener" data-i="wv">▶ YouTube</a></p></section>
+<section>
+<h2><span class="n">9</span><span data-i="qz">Bilimingni tekshir ✅</span></h2>
+<div id="quiz"></div>
+<div id="score"></div>
+</section>
+
+<section><h2><span class="n">10</span><span data-i="bs">BSB</span></h2><div id="bsb"></div></section>
+<section><h2><span class="n">11</span><span data-i="ch">CHSB</span></h2><div id="chsb"></div></section>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function arrow(x1,y1,x2,y2,col,w){
+  const a=Math.atan2(y2-y1,x2-x1),h=10;
+  const p=[[x2,y2],[x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4)],[x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4)]].map(q=>q.join(',')).join(' ');
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/><polygon points="'+p+'" fill="'+col+'"/>';
+}
+/* ---- Animatsiya ---- */
+const pv=(f,N)=>Array.from({length:N+1},(_,i)=>f(i/N).map(z=>z.toFixed(1)).join(' ')).join(';');
+const anim=(f,dur)=>'<animateTransform attributeName="transform" type="translate" values="'+pv(f,24)+'" dur="'+dur+'s" repeatCount="indefinite"/>';
+const scenes=[
+ {t:'Gorizontal sirt',cap:'F = 20 N oʻngga, ishqalanish 10 N chapga: natijaviy kuch 10 N, a = 10 / 4 = 2,5 m/s². N va mg bir-birini muvozanatlaydi.'},
+ {t:'Qiya tekislik',cap:'Jism qiya tekislikdan tushadi: mg ning tekislik boʻylab tashkil etuvchisi mg·sin α pastga, ishqalanish yuqoriga yoʻnalgan.'},
+ {t:'Bogʻlangan jismlar',cap:'Ikki jism ip bilan bogʻlangan. Ikkalasi bir xil a bilan harakatlanadi; ip taranglik kuchi T = m₂·a = 6 N.'}
+];
+const tabs=document.getElementById('tabs');
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=s.t;b.onclick=()=>drawScene(i);tabs.appendChild(b)});
+function drawScene(i){
+  [...tabs.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  const A=css('--a'),B=css('--b'),C=css('--c'),R=css('--r'),M=css('--mut'),sc=scenes[i];let h='';
+  const gr='<rect x="0" y="190" width="360" height="40" fill="'+C+'" fill-opacity=".35"/>';
+  if(i===0){
+    h+=gr+'<text x="12" y="20">m = 4 kg, F = 20 N, μ = 0,25</text><text x="12" y="40">Fish = μmg = 10 N;  a = (F − Fish)/m = 2,5 m/s²</text>';
+    h+='<g>'+anim(t=>[40+190*t*t,0],3.5)+'<rect x="0" y="150" width="60" height="40" rx="4" fill="'+B+'" fill-opacity=".25" stroke="'+B+'" stroke-width="3"/><text x="30" y="175" text-anchor="middle">4 kg</text>'
+     +arrow(60,165,105,165,A,4)+'<text x="108" y="160" style="fill:'+A+'">F</text>'
+     +arrow(0,178,-22,178,R,4)+'<text x="-26" y="174" text-anchor="end" style="fill:'+R+'">Fish</text>'
+     +arrow(30,150,30,118,C,4)+'<text x="36" y="125" style="fill:'+C+'">N</text>'
+     +arrow(30,190,30,222,A,4)+'<text x="36" y="215" style="fill:'+A+'">mg</text></g>';
+  }else if(i===1){
+    h+='<polygon points="20,200 340,200 20,15" fill="'+C+'" fill-opacity=".35"/><text x="170" y="22">m = 2 kg, α = 30°, μ = 0,2</text><text x="170" y="42">a = g(sin α − μ cos α) ≈ 3,3 m/s²</text>';
+    h+='<g>'+anim(t=>{const q=50+250*t*t;return[20+q*0.866,15.3+q*0.5]},3.5)+'<g transform="rotate(30)"><rect x="-25" y="-40" width="50" height="40" rx="4" fill="'+B+'" fill-opacity=".25" stroke="'+B+'" stroke-width="3"/><text x="0" y="-15" text-anchor="middle">2 kg</text>'
+     +arrow(0,-20,0,-62,C,3)+'<text x="6" y="-64" style="fill:'+C+'">N</text>'
+     +arrow(-25,-6,-62,-6,R,3)+'<text x="-62" y="-12" style="fill:'+R+'">Fish</text>'
+     +arrow(0,-20,22,19,A,3)+'<text x="26" y="30" style="fill:'+A+'">mg</text></g></g>';
+  }else{
+    h+=gr+'<text x="12" y="20">F = 10 N, sirt silliq</text><text x="12" y="40">a = F/(m₁+m₂) = 2 m/s²,  T = m₂·a = 6 N</text>';
+    h+='<g>'+anim(t=>[20+110*t*t,0],3.5)+'<rect x="0" y="145" width="70" height="45" rx="4" fill="'+A+'" fill-opacity=".25" stroke="'+A+'" stroke-width="3"/><text x="35" y="172" text-anchor="middle">m₂ = 3 kg</text>'
+     +'<line x1="70" y1="167" x2="100" y2="167" stroke="'+M+'" stroke-width="3"/><text x="85" y="158" text-anchor="middle" style="fill:'+R+'">T</text>'
+     +'<rect x="100" y="150" width="60" height="40" rx="4" fill="'+B+'" fill-opacity=".25" stroke="'+B+'" stroke-width="3"/><text x="130" y="175" text-anchor="middle">m₁ = 2 kg</text>'
+     +arrow(160,170,215,170,A,4)+'<text x="190" y="162" style="fill:'+A+'">F</text></g>';
+  }
+  document.getElementById('scene').innerHTML=h;
+  document.getElementById('scap').textContent=sc.cap;
+}
+drawScene(0);
+/* ---- Interaktiv ---- */
+const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+function pg(){
+  const m=+s1.value,F=+s2.value,mu=+s3.value/100,Fm=mu*m*10,fr=Math.min(F,Fm),a=Math.max(0,(F-Fm)/m);
+  document.getElementById('v1').textContent=m;document.getElementById('v2').textContent=F;document.getElementById('v3').textContent=mu.toFixed(2).replace('.',',');
+  let h='<rect x="0" y="190" width="360" height="40" fill="'+css('--c')+'" fill-opacity=".35"/><text x="12" y="22">ΣF = F − Fish = '+Math.max(0,F-fr).toFixed(1)+' N</text>';
+  h+='<g'+(a>0?'>'+anim(t=>[110+90*t*t,0],Math.min(6,Math.max(1.5,6/Math.sqrt(a+.1)))):' transform="translate(110 0)">');
+  h+='<rect x="0" y="150" width="60" height="40" rx="4" fill="'+css('--b')+'" fill-opacity=".25" stroke="'+css('--b')+'" stroke-width="3"/><text x="30" y="175" text-anchor="middle">'+m+' kg</text>';
+  if(F>0)h+=arrow(60,165,60+Math.min(80,F*1.6),165,css('--a'),4);
+  if(fr>0)h+=arrow(0,178,-Math.min(80,fr*1.6),178,css('--r'),4);
+  h+=arrow(30,150,30,118,css('--c'),4)+arrow(30,190,30,222,css('--a'),4)+'</g>';
+  document.getElementById('pg').innerHTML=h;
+  document.getElementById('rF').textContent=fr.toFixed(1)+' N';
+  document.getElementById('rS').textContent=a.toFixed(2)+' m/s²';
+  document.getElementById('rA').textContent=a>0?'Tezlanadi':'Tinch turadi';
+}
+[s1,s2,s3].forEach(x=>x.oninput=pg);pg();
+/* ---- Test: 14 xil savol turi ---- */
+const quiz=document.getElementById('quiz');let pts=0,done=0;
+const inp=(a,type,name,o)=>{o.forEach((t,i)=>{const l=document.createElement('label');l.className='opt';l.innerHTML='<input type="'+type+'" name="'+name+'" value="'+i+'"> '+t;a.appendChild(l)});return()=>[...a.querySelectorAll('input:checked')].map(x=>+x.value)};
+const sl=o=>'<select><option value="">—</option>'+o.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select>';
+const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const vals=a=>[...a.querySelectorAll('select,input[type=text]')].map(x=>x.value.trim().toLowerCase());
+function dd(a,items,tg,multi){
+ const pl=items.map(()=>-1);let sel=-1;
+ const put=j=>{if(sel<0)return;if(!multi)items.forEach((x,i)=>{if(pl[i]===j)pl[i]=-1});pl[sel]=j;sel=-1;draw()};
+ const chip=i=>{const b=document.createElement('button');b.className='chip'+(sel===i?' sel':'');b.textContent=items[i];b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('t',i);b.onclick=e=>{e.stopPropagation();if(pl[i]>=0){pl[i]=-1;sel=-1}else sel=sel===i?-1:i;draw()};return b};
+ function draw(){a.innerHTML='<div class="bank"></div><div class="tgs"></div>';const bk=a.firstChild,tz=a.lastChild;
+  items.forEach((t,i)=>{if(pl[i]<0)bk.appendChild(chip(i))});
+  tg.forEach((t,j)=>{const z=document.createElement('div');z.className='zone';z.innerHTML='<small>'+t+'</small>';items.forEach((x,i)=>{if(pl[i]===j)z.appendChild(chip(i))});z.onclick=()=>put(j);z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();sel=+e.dataTransfer.getData('t');put(j)};tz.appendChild(z)})}
+ draw();return pl}
+const Q=[
+{t:'1. Bitta javobni tanlash',q:'Natijaviy kuch 12 N, massa 3 kg. Tezlanish qancha?',b:(a,n)=>{const g=inp(a,'radio','q'+n,['4 m/s²','36 m/s²','0,25 m/s²']);return()=>{const s=g();return s.length?[s[0]===0,'a = ΣF / m = 12 / 3 = 4 m/s².']:null}}},
+{t:'2. Bir nechta javobni tanlash',q:'Gorizontal sirtda sirpanayotgan jismga qaysi kuchlar taʼsir qiladi?',b:(a,n)=>{const g=inp(a,'checkbox','q'+n,['Ogʻirlik kuchi','Tayanch reaksiya kuchi','Ishqalanish kuchi','Birinchi kosmik tezlik']);return()=>{const s=g();return s.length?[eq(s,[0,1,2]),'Tezlik kuch emas; qolgan uchtasi kuch.']:null}}},
+{t:'3. Toʻgʻri / Notoʻgʻri',q:'Natijaviy kuch nolga teng boʻlsa, jism tinch turadi yoki tekis harakatlanadi.',b:(a,n)=>{const g=inp(a,'radio','q'+n,['Toʻgʻri','Notoʻgʻri']);return()=>{const s=g();return s.length?[s[0]===0,'ΣF = 0 ⇒ a = 0 (Nyuton I qonuni).']:null}}},
+{t:'4. Qisqa javob',q:'Natijaviy kuch oʻzgarmasa, massa ortganda tezlanish nima boʻladi? (ortadi yoki kamayadi)',b:(a)=>{a.innerHTML='<input type="text" placeholder="javob">';return()=>{const v=vals(a)[0];return v?[v.startsWith('kamay'),'a = F / m: massa ortsa, tezlanish kamayadi.']:null}}},
+{t:'5. Raqamli javob',q:'m = 5 kg, F = 30 N, ishqalanish kuchi 10 N. Tezlanish necha m/s²?',b:(a)=>{a.innerHTML='<input type="number" inputmode="decimal" placeholder="javob"> m/s²';return()=>{const v=a.querySelector('input').value;return v===''?null:[+v===4,'a = (30 − 10) / 5 = 4 m/s².']}}},
+{t:'6. Ketma-ketlik',q:'Nyuton II qonuni bilan masala yechish tartibini joylang (▲▼ tugmalari bilan).',b:(a)=>{const S=['Taʼsir qiluvchi kuchlarni chizish','Koordinata oʻqlarini tanlash','Oʻqlarga proyeksiyada ΣF = ma yozish','Tenglamadan a ni topish'];let o=[2,3,0,1];
+ const dr=()=>{a.innerHTML='';o.forEach((s,p)=>{const r=document.createElement('div');r.className='ord';r.innerHTML='<b>'+(p+1)+'.</b><span>'+S[s]+'</span><button>▲</button><button>▼</button>';const[u,d]=r.querySelectorAll('button');u.onclick=()=>{if(p>0){[o[p-1],o[p]]=[o[p],o[p-1]];dr()}};d.onclick=()=>{if(p<3){[o[p+1],o[p]]=[o[p],o[p+1]];dr()}};a.appendChild(r)})};dr();return()=>[eq(o,[0,1,2,3]),'Kuchlar → oʻqlar → tenglama → a.']}},
+{t:'7. Moslashtirish',q:'Kattalikka mos formulani tanlang.',b:(a)=>{const M=['mg·cos α','μ·N','g·sin α'],R=[['Ishqalanish kuchi',1],['Silliq qiya tekislikda a',2],['Qiya tekislikda N',0]];a.innerHTML=R.map(r=>'<div class="row2"><span>'+r[0]+'</span>→ '+sl(M)+'</div>').join('');return()=>{const v=vals(a);return v.includes('')?null:[v.every((x,i)=>+x===R[i][1]),'Fish = μN; a = g sin α; N = mg cos α.']}}},
+{t:'8. Boʻsh joylarni toʻldirish',q:'Gaplarni toʻldiring.',b:(a)=>{const i='<input type="text" size="11">';a.innerHTML='<p>Ishqalanish kuchi harakatga '+i+' yoʻnalgan va Fish = μ·'+i+' ga teng (bitta harf).</p>';return()=>{const v=vals(a);if(v.includes(''))return null;return[v[0].startsWith('qarshi')&&v[1]==='n','Javob: qarshi, N.']}}},
+{t:'9. Roʻyxatlardan tanlash',q:'Toʻgʻri variantlarni tanlang.',b:(a)=>{a.innerHTML='<p>Silliq qiya tekislikda tezlanish a = '+sl(['g·sin α','g·cos α','g·tg α'])+'. α = 90° boʻlsa a = '+sl(['g / 2','g','0'])+' (erkin tushish).</p>';return()=>{const v=vals(a);return v.includes('')?null:[v[0]==='0'&&v[1]==='1','a = g sin α; α = 90° da a = g.']}}},
+{t:'10. Soʻzlarni sudrab joylash',q:'Soʻzni sudrang (yoki bosing, soʻng boʻsh joyni bosing): natijaviy kuch ortsa, tezlanish (1); massa ortsa, tezlanish (2).',b:(a)=>{const p=dd(a,['ortadi','kamayadi','oʻzgarmaydi'],['Boʻsh joy (1)','Boʻsh joy (2)'],false);return()=>p[0]<0||p[1]<0?null:[p[0]===0&&p[1]===1,'a ~ ΣF va a ~ 1/m.']}},
+{t:'11. Hududni tanlash',q:'Rasmda ishqalanish kuchini koʻrsatuvchi vektorni bosing.',b:(a)=>{const V=[[190,95,250,95],[110,110,75,110],[150,70,150,25],[150,120,150,165]];let s=-1;a.innerHTML='<svg viewBox="0 0 300 190"><rect x="110" y="70" width="80" height="50" rx="5" fill="var(--b)" fill-opacity=".25" stroke="var(--b)" stroke-width="3"/><line x1="10" y1="120" x2="290" y2="120" stroke="var(--c)" stroke-width="3" stroke-opacity=".0"/>'+V.map((p,k)=>'<g data-k="'+k+'" style="cursor:pointer;color:var(--tx)">'+arrow(p[0],p[1],p[2],p[3],'currentColor',4)+'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[2]+'" y2="'+p[3]+'" stroke="transparent" stroke-width="22"/></g>').join('')+'</svg>';const gs=[...a.querySelectorAll('g')];gs.forEach((g,k)=>g.onclick=()=>{s=k;gs.forEach((h,j)=>{h.style.opacity=j===k?1:.3;h.style.color=j===k?'var(--r)':'var(--tx)'})});return()=>s<0?null:[s===1,'Ishqalanish kuchi harakatga qarshi (chapga) yoʻnalgan.']}},
+{t:'12. Obʼyektlarni sudrab joylash',q:'Har bir holatni mos guruhga joylang.',b:(a)=>{const p=dd(a,['🚗 60 km/h doimiy tezlikda ketayotgan avtomobil','🎿 Qiyadan tezlanib tushayotgan changʻichi','📚 Stol ustida tinch turgan kitob','🛫 Uchish yoʻlagida tezlanayotgan samolyot'],['ΣF ≠ 0 (tezlanish bor)','ΣF = 0 (tinch yoki tekis)'],true);return()=>p.includes(-1)?null:[p.every((v,i)=>v===[1,0,1,0][i]),'Tezlanish boʻlsa ΣF ≠ 0; tinch yoki tekis harakatda ΣF = 0.']}},
+{t:'13. Likert shkalasi (baholanmaydi)',q:'Fikringizni bildiring: 1 — umuman rozi emasman, 5 — toʻliq roziman.',b:(a,n)=>{a.innerHTML=['Mavzu menga tushunarli boʻldi','Animatsiya va chizmalar yordam berdi'].map((s,r)=>'<div>'+s+'<div class="row2">'+[1,2,3,4,5].map(v=>'<label><input type="radio" name="l'+n+r+'"> '+v+'</label>').join('')+'</div></div>').join('');return()=>a.querySelectorAll('input:checked').length<2?null:[null,'Fikringiz uchun rahmat! 🙏']}},
+{t:'14. Esse (baholanmaydi)',q:'Nima uchun ishqalanishsiz qiya tekislikda tezlanish jism massasiga bogʻliq emas? Tushuntiring.',b:(a)=>{a.innerHTML='<textarea placeholder="Javobingizni yozing..."></textarea>';return()=>a.firstChild.value.trim().length<10?null:[null,'Namuna: harakatlantiruvchi kuch mg·sin α massaga proporsional. ma = mg·sin α tenglamada m qisqaradi va a = g·sin α qoladi. Demak, tezlanish faqat tekislik burchagiga bogʻliq.']}}
+];
+function upd(){document.getElementById('score').textContent='Natija: '+pts+' / 12 · Bajarildi: '+done+' / 14'+(done===14?(pts>=11?' 🏆 Aʼlo!':pts>=8?' 👍 Yaxshi!':' 📚 Mavzuni takrorlang'):'')}
+Q.forEach((x,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<span class="tg">'+x.t+'</span><br><b>'+x.q+'</b><div class="a"></div><button class="chk" style="margin:8px 0 0">Tekshirish</button><div class="fb"></div>';
+ const a=d.querySelector('.a'),c=x.b(a,i),f=d.querySelector('.fb'),bt=d.querySelector('.chk');
+ bt.onclick=()=>{const r=c();if(!r){f.className='fb no';f.textContent='Avval javob bering.';return}a.style.pointerEvents='none';bt.disabled=true;done++;
+  if(r[0]===null){f.className='fb';f.textContent=r[1]}else{if(r[0])pts++;f.className='fb '+(r[0]?'ok':'no');f.textContent=(r[0]?'✅ Toʻgʻri! ':'❌ Xato. ')+r[1]}upd()};
+ quiz.appendChild(d)});upd();
+
+/* ---- Til, kirish testi, metodlar, BSB/CHSB ---- */
+let L='uz';
+const I={
+uz:{t:`Jismning bir nechta kuch taʼsiridagi harakati`,s:`Fizika · 10-sinf · Mexanika`,e:`Kirish testi`,a:`Nyuton ikkinchi qonuni`,an:`Animatsiya: uch holat`,fo:`Formulalar va algoritm`,pg:`Oʻzing sinab koʻr 🎛️`,ms:`Masala namunasi`,me:`Innovatsion metodlar`,vi:`Video darslik`,wv:`▶ YouTube’da ochish`,qz:`Bilimingni tekshir ✅ (14 xil topshiriq)`,bs:`BSB — bilimni baholash (3 savol)`,ch:`CHSB — choraklik baholash (3 masala)`,r:`Natija`,m:[`Klaster: markazga «Kuch» soʻzini yozib, atrofiga kuch turlarini chizing.`,`Insert: matnni oʻqib ✓ bilaman, + yangi, − ziddiyat, ? savol belgilarini qoʻying.`,`Fikrlar hujumi: «Jism qachon tezlanadi?» — 2 daqiqada koʻp javob yozing.`,`Zigzag: guruhlar turli masala turini oʻrganib, bir-birini oʻrgatadi.`]},
+ru:{t:`Движение тела под действием нескольких сил`,s:`Физика · 10 класс · Механика`,e:`Входной тест`,a:`Второй закон Ньютона`,an:`Анимация: три случая`,fo:`Формулы и алгоритм`,pg:`Попробуй сам 🎛️`,ms:`Пример задачи`,me:`Инновационные методы`,vi:`Видеоурок`,wv:`▶ Открыть на YouTube`,qz:`Проверь себя ✅ (14 типов заданий)`,bs:`БСБ — оценивание знаний (3 вопроса)`,ch:`ЧСБ — четвертное оценивание (3 задачи)`,r:`Результат`,m:[`Кластер: в центре слово «Сила», вокруг — виды сил.`,`Инсерт: читая текст, ставьте ✓ знаю, + новое, − противоречит, ? вопрос.`,`Мозговой штурм: «Когда тело ускоряется?» — за 2 минуты как можно больше ответов.`,`Зигзаг: группы изучают разные типы задач и обучают друг друга.`]},
+en:{t:`Motion of a body under several forces`,s:`Physics · Grade 10 · Mechanics`,e:`Entry test`,a:`Newton’s second law`,an:`Animation: three cases`,fo:`Formulas and algorithm`,pg:`Try it yourself 🎛️`,ms:`Worked example`,me:`Innovative methods`,vi:`Video lesson`,wv:`▶ Open on YouTube`,qz:`Check yourself ✅ (14 task types)`,bs:`Formative assessment (3 questions)`,ch:`Summative assessment (3 problems)`,r:`Score`,m:[`Cluster: write “Force” in the centre and draw the kinds of forces around it.`,`Insert: mark the text ✓ known, + new, − contradicts, ? question.`,`Brainstorm: “When does a body accelerate?” — write as many answers as you can in 2 minutes.`,`Jigsaw: groups master different problem types and teach each other.`]}};
+const N=a=>({uz:a,ru:a,en:a});
+const ENT=[
+{q:{uz:`ΣF = 0 boʻlsa, jism qanday harakatlanadi?`,ru:`Как движется тело, если ΣF = 0?`,en:`How does a body move if ΣF = 0?`},o:{uz:[`Tinch yoki tekis`,`Tezlanib`,`Sekinlashib`],ru:[`Покой или равномерно`,`Ускоренно`,`Замедленно`],en:[`At rest or uniformly`,`Accelerating`,`Slowing down`]},a:0},
+{q:{uz:`Kuch birligi qaysi?`,ru:`Единица силы?`,en:`Unit of force?`},o:{uz:[`kg`,`N`,`J`],ru:[`кг`,`Н`,`Дж`],en:[`kg`,`N`,`J`]},a:1},
+{q:{uz:`Ishqalanish kuchi qayoqqa yoʻnalgan?`,ru:`Куда направлена сила трения?`,en:`Which way does friction point?`},o:{uz:[`Harakat boʻylab`,`Harakatga qarshi`,`Yuqoriga`],ru:[`По движению`,`Против движения`,`Вверх`],en:[`Along motion`,`Against motion`,`Upward`]},a:1}];
+const BSB=[
+{q:{uz:`m = 2 kg, F = 10 N, ishqalanish 4 N. a = ?`,ru:`m = 2 кг, F = 10 Н, трение 4 Н. a = ?`,en:`m = 2 kg, F = 10 N, friction 4 N. a = ?`},o:N([`3 m/s²`,`5 m/s²`,`7 m/s²`]),a:0},
+{q:{uz:`m = 5 kg jism gorizontal sirtda. N = ? (g = 10)`,ru:`Тело m = 5 кг на горизонтали. N = ? (g = 10)`,en:`Body m = 5 kg on a horizontal surface. N = ? (g = 10)`},o:N([`5 N`,`50 N`,`0,5 N`]),a:1},
+{q:{uz:`Silliq sirt, F = 10 N, m₁ + m₂ = 5 kg. a = ?`,ru:`Гладкая поверхность, F = 10 Н, m₁ + m₂ = 5 кг. a = ?`,en:`Smooth surface, F = 10 N, m₁ + m₂ = 5 kg. a = ?`},o:N([`50 m/s²`,`0,5 m/s²`,`2 m/s²`]),a:2}];
+const CHS=[
+{q:{uz:`Silliq qiya tekislik, α = 30°. a = ? (g = 10)`,ru:`Гладкая наклонная плоскость, α = 30°. a = ? (g = 10)`,en:`Smooth incline, α = 30°. a = ? (g = 10)`},o:N([`5 m/s²`,`8,7 m/s²`,`10 m/s²`]),a:0},
+{q:{uz:`m = 4 kg, F = 20 N, μ = 0,25. 4 s dan keyin v = ?`,ru:`m = 4 кг, F = 20 Н, μ = 0,25. v через 4 с = ?`,en:`m = 4 kg, F = 20 N, μ = 0.25. v after 4 s = ?`},o:N([`10 m/s`,`20 m/s`,`5 m/s`]),a:0},
+{q:{uz:`F = 10 N, m₁ = 2 kg, m₂ = 3 kg (ip m₂ ni tortadi). T = ?`,ru:`F = 10 Н, m₁ = 2 кг, m₂ = 3 кг (нить тянет m₂). T = ?`,en:`F = 10 N, m₁ = 2 kg, m₂ = 3 kg (string pulls m₂). T = ?`},o:N([`4 N`,`6 N`,`10 N`]),a:1}];
+function mini(id,A){const el=document.getElementById(id);el.innerHTML='';let p=0,d=0;const sc=document.createElement('div');sc.id='';sc.style.cssText='font-weight:700;margin-top:8px';
+ const up=()=>sc.textContent=I[L].r+': '+p+' / '+A.length;
+ A.forEach((x,k)=>{const q=document.createElement('div');q.className='q';q.innerHTML='<b>'+(k+1)+'. '+x.q[L]+'</b>';let ans=false;
+  x.o[L].forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(ans)return;ans=true;if(i===x.a){p++;b.classList.add('ok')}else{b.classList.add('no');q.children[x.a+1].classList.add('ok')}up()};q.appendChild(b)});el.appendChild(q)});
+ up();el.appendChild(sc)}
+function setL(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{if(I[l][e.dataset.i])e.textContent=I[l][e.dataset.i]});
+ document.getElementById('meth').innerHTML=I[l].m.map((t,i)=>'<div class="f" style="border-color:var(--'+['a','b','c','r'][i]+')">'+(i+1)+'. '+t+'</div>').join('');
+ mini('ent',ENT);mini('bsb',BSB);mini('chsb',CHS);document.title=I[l].t}
+setL('uz');
+</script>
+</body>
+</html>
